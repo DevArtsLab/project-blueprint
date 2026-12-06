@@ -1,0 +1,7 @@
+.PHONY: check
+
+# Uniform verification entry point for lab agents (`make check`).
+check:
+{% if has_web %}	cd web && pnpm exec tsc --noEmit && pnpm build
+{% else %}	@echo "No automated checks defined yet."
+{% endif %}
