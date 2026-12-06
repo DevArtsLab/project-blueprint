@@ -57,7 +57,7 @@ secrets:
 has_web:
   type: bool
   default: false
-  help: Include web-portal deploy tooling (wrangler static assets).
+  help: Include vinext/Cloudflare web app scaffold (web/ with lab shadcn theme).
 
 has_worker:
   type: bool
