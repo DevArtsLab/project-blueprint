@@ -7,7 +7,8 @@
 ## Setup
 
 - bash scripts/bootstrap.sh
-
+{% if has_python %}- Python quality: Ruff lint, import sorting, formatting via pre-commit. Manual format: `uvx ruff@0.17.6 format .`.
+{% endif %}
 {% if has_web %}## Ship
 
 - bash web/scripts/build-static.sh

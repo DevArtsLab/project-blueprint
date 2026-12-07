@@ -54,6 +54,11 @@ secrets:
   default: "[]"
   help: JSON list of secret ids, <platform>/<env>/<NAME>
 
+has_python:
+  type: bool
+  default: false
+  help: Include Ruff lint/format configuration and pre-commit hooks for Python.
+
 has_web:
   type: bool
   default: false
