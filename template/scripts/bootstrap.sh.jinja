@@ -14,7 +14,7 @@ ln -sf "$ENV_DIR/.env.local" "$(dirname "$0")/../.env.local"
 echo "linked env -> $ENV_DIR/.env.local"
 {% if has_python %}
 if git -C "$(dirname "$0")/.." rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  if uvx pre-commit install --install-hooks >/dev/null 2>&1; then
+  if uvx --no-build pre-commit install --install-hooks >/dev/null 2>&1; then
     echo "pre-commit hooks installed"
   else
     echo "pre-commit config present; hooks not installed, custom core.hooksPath may be active"
