@@ -24,3 +24,12 @@ dist/
 .wrangler/
 *.sqlite
 *.sqlite-*
+{% if has_python %}
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+{% endif %}
