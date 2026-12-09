@@ -17,6 +17,11 @@ one_line_description:
   type: str
   default: One-line description.
 
+pkg:
+  type: str
+  default: "{{ slug | replace('-', '_') }}"
+  when: false
+
 org_name:
   type: str
 
