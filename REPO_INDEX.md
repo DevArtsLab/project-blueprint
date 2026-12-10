@@ -3,7 +3,7 @@
 > Single source of truth for what lives in this repository.
 > Regenerate when files or folders are added, removed, or substantially rewritten.
 >
-> **Last updated:** 2026-11-01
+> **Last updated:** 2026-12-09
 
 ## Top-level
 
@@ -18,4 +18,3 @@
 | `LICENSE`       | MIT, DevArts Lab (repo's own; `LICENSE.jinja` is the scaffold) |
 | `SECURITY.md`   | Disclosure contact, supported versions (shared)                |
 | `project.json`  | This repo's workspace-store declaration                        |
-| `.agents/`      | Project-scope ai-config: config, skills (project-only)         |

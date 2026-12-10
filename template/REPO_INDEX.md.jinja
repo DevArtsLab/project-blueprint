@@ -16,7 +16,6 @@
 | `LICENSE`           | MIT, {{ org_name }}                                                                                  |
 | `SECURITY.md`       | Disclosure contact, supported versions                                                               |
 | `.dev.vars.example` | Local config template; never real secrets                                                            |
-| `.agents/`          | Project-scope ai-config: config, skills (project-only)                                               |
 | `scripts/`          | `bootstrap.sh` env-store link + project scripts                                                     |
 | `Makefile`          | `make check`: uniform agent verification entry point                                                |{% if has_db %}
 | `db/`               | SQLite migrations (`schema_ledger`)                                                                 |{% endif %}{% if has_web %}

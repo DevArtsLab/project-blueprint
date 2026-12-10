@@ -11,7 +11,7 @@ Copier template for new workspace repositories.
 
 `template/` holds the files stamped into children; root files are this
 repository's own docs. Shared generic files (`.gitignore`,
-`.dev.vars.example`, `SECURITY.md`, `.agents/`, `md/`) exist in both places.
+`.dev.vars.example`, `SECURITY.md`) exist in both places.
 
 ## Usage
 
