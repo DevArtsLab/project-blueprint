@@ -1,12 +1,6 @@
 # macOS
 .DS_Store
 
-# ai-config local overrides and artifacts
-.agents/config.local.json
-.agents/mcp-config.local.json
-.agents/.ai-config-lock.json
-.agents/skill-conflicts/
-
 # secrets / env
 .env
 .env.*
@@ -31,5 +25,7 @@ __pycache__/
 .venv/
 venv/
 .ruff_cache/
+.mypy_cache/
 .pytest_cache/
+*.egg-info/
 {% endif %}
