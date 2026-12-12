@@ -1,6 +1,9 @@
 # macOS
 .DS_Store
 
+# local-only overrides (never commit)
+*.local.*
+
 # secrets / env
 .env
 .env.*
@@ -8,7 +11,8 @@
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
-!.dev.vars.example.jinja
+*.pem
+*.key
 
 # generated / deploy
 node_modules/
