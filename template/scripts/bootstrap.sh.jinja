@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Post-clone setup: link workspace-store env into the repo (D14).
 set -euo pipefail
-WS="${WORKSPACE_CONFIG:-$(cd "$(dirname "$0")/../.." && pwd)/config}"
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+env_rel=$(sed -n 's/.*"env"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$root/.workspace.json" 2>/dev/null)
+if [ -n "$env_rel" ]; then env_root="$root/$env_rel"; else env_root="${WORKSPACE_CONFIG:-$root/config}/env"; fi
 SLUG="{{ slug }}"
-ENV_DIR="$WS/env/projects/$SLUG"
+ENV_DIR="$env_root/projects/$SLUG"
 mkdir -p "$ENV_DIR"
 [ -f "$ENV_DIR/.env.local" ] || touch "$ENV_DIR/.env.local"
 {% if has_web %}

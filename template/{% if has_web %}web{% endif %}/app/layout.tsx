@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@/env";
 import { ThemeProvider } from "@/lib/theme";
 import themeConfig from "@/configs/themeConfig";
 import "./globals.css";

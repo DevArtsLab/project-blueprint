@@ -1,6 +1,17 @@
-export default {
+{% if secrets %}const REQUIRED_BINDINGS = [{% for s in secrets %}"{{ s.split('/')[-1] }}"{% if not loop.last %}, {% endif %}{% endfor %}];
+let bindingsChecked = false;
+
+{% endif %}export default {
   async fetch(request, env) {
-    return new Response(`${env.BRAND_NAME}: {{ slug }}\n`, {
+{% if secrets %}    if (!bindingsChecked) {
+      bindingsChecked = true;
+      const missing = REQUIRED_BINDINGS.filter((k) => !env[k]);
+      if (missing.length) {
+        return new Response(`missing bindings: ${missing.join(", ")}\n`, { status: 500 });
+      }
+    }
+
+{% endif %}    return new Response(`${env.BRAND_NAME}: {{ slug }}\n`, {
       headers: { "content-type": "text/plain; charset=utf-8" },
     });
   },
