@@ -21,10 +21,12 @@ env_files=(
 
 file_val() {
   local f line
+  val=""; src_file=""
   for f in "${env_files[@]}"; do
     [ -f "$f" ] || continue
     line=$(grep -E "^$1=" "$f" 2>/dev/null | tail -1) || continue
-    printf %s "${line#*=}"
+    src_file=${f##*/}
+    val=${line#*=}
     return 0
   done
   return 1
@@ -34,8 +36,8 @@ miss=0
 while IFS= read -r var; do
   [ -z "$var" ] && continue
   src=env
-  val="${!var:-}"
-  if [ -z "$val" ]; then val=$(file_val "$var" || true); src=file; fi
+  val="${!var:-}"; src_file=""
+  if [ -z "$val" ]; then file_val "$var" || true; [ -n "$src_file" ] && src=file; fi
   case "$val" in
     keychain://*)
       ref=${val#keychain://}
@@ -49,8 +51,8 @@ while IFS= read -r var; do
       ;;
     "") echo "MISS  $var"; miss=1 ;;
     *)
-      if [ "$src" = file ]; then
-        echo "WARN  $var  (literal in env file; prefer keychain:// ref)"
+      if [ "$src" = file ] && [ "${src_file:-}" != .dev.vars ]; then
+        echo "WARN  $var  (literal in $src_file; prefer keychain:// ref)"
       else
         echo "ok    $var"
       fi
