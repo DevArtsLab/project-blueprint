@@ -2,10 +2,17 @@
 # Post-clone setup: link workspace-store env into the repo (D14).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
-env_rel=$(sed -n 's/.*"env"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$root/.workspace.json" 2>/dev/null)
-if [ -n "$env_rel" ]; then env_root="$root/$env_rel"; else env_root="${WORKSPACE_CONFIG:-$root/config}/env"; fi
+marker="$root/.workspace.json"
+jget() { sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$marker" 2>/dev/null; }
 SLUG="{{ slug }}"
-ENV_DIR="$env_root/projects/$SLUG"
+env_key=$(jget env)
+store_rel=$(jget store)
+store_root=${WORKSPACE_CONFIG:-$root/${store_rel:-config}}
+# schema 2: "env" is an entity-relative subdir; schema 1: an env-root path
+case "${env_key:-env}" in
+  */*) ENV_DIR="$root/${env_key}/projects/$SLUG" ;;
+  *)   ENV_DIR="$store_root/projects/$SLUG/${env_key:-env}" ;;
+esac
 mkdir -p "$ENV_DIR"
 [ -f "$ENV_DIR/.env.local" ] || touch "$ENV_DIR/.env.local"
 {% if has_web %}
