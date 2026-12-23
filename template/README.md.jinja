@@ -11,6 +11,9 @@
 ## Secrets
 
 - Declared in `project.json`; `.env.local` holds `keychain://` refs only, never values.
+- Template `.dev.vars.example` documents needed variable names and keys for the repo.
+- Real secrets live in macOS Keychain under service `<org>-<slug>`.
+- Repos with encrypted files use git-crypt keys in Keychain service `<org>-git-crypt`.
 - Launch with secrets resolved in memory: `make run CMD='<command>'`.
 - `make check` fails when a declared secret cannot resolve.
 {% if has_worker %}- Wrangler local dev needs literal `.dev.vars`: `scripts/lab env-render {{ slug }} --write` (gitignored, regenerable).
