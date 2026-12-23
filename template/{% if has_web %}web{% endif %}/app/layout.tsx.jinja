@@ -17,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        {% raw %}<script dangerouslySetInnerHTML={{ __html: themeInit }} />{% endraw %}
       </head>
       <body className="bg-background text-foreground antialiased">
         <ThemeProvider>{children}</ThemeProvider>

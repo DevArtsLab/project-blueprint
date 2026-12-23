@@ -46,7 +46,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme, resolvedTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>
+    {% raw %}<ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>{% endraw %}
       {children}
     </ThemeContext.Provider>
   );

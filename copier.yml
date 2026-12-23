@@ -69,6 +69,12 @@ has_web:
   default: false
   help: Include vinext/Cloudflare web app scaffold (web/ with lab shadcn theme).
 
+theme:
+  type: str
+  default: nova
+  when: "{{ has_web }}"
+  help: Lab shadcn theme name; renders style radix-<theme>, tokens come from @devartslab/<theme>-theme.
+
 has_worker:
   type: bool
   default: false
