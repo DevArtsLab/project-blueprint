@@ -27,6 +27,10 @@ file_val() {
     line=$(grep -E "^$1=" "$f" 2>/dev/null | tail -1) || continue
     src_file=${f##*/}
     val=${line#*=}
+    val=${val#\"}
+    val=${val%\"}
+    val=${val#\'}
+    val=${val%\'}
     return 0
   done
   return 1

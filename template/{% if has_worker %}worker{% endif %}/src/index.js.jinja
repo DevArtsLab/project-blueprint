@@ -4,11 +4,11 @@ let bindingsChecked = false;
 {% endif %}export default {
   async fetch(request, env) {
 {% if secrets %}    if (!bindingsChecked) {
-      bindingsChecked = true;
       const missing = REQUIRED_BINDINGS.filter((k) => !env[k]);
       if (missing.length) {
         return new Response(`missing bindings: ${missing.join(", ")}\n`, { status: 500 });
       }
+      bindingsChecked = true;
     }
 
 {% endif %}    return new Response(`${env.BRAND_NAME}: {{ slug }}\n`, {
