@@ -15,7 +15,7 @@
 | `.gitignore`        | Ignore rules                                                                                         |
 | `LICENSE`           | MIT, {{ org_name }}                                                                                  |
 | `SECURITY.md`       | Disclosure contact, supported versions                                                               |
-| `.dev.vars.example` | Declares local secret key names for wrangler; `.dev.vars` (gitignored) renders via `scripts/lab env-render <slug> --write` |
+| `.dev.vars.example` | Declares local secret key names for wrangler; `.dev.vars` (gitignored) is filled locally from it |
 | `scripts/`          | `bootstrap.sh` env-store link + project scripts                                                     |
 | `Makefile`          | `make check`: uniform agent verification entry point                                                |{% if has_db %}
 | `db/`               | SQLite migrations (`schema_ledger`)                                                                 |{% endif %}{% if has_web %}
