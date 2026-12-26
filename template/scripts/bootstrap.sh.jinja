@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
 # Post-clone setup: link workspace-store env into the repo (D14).
 set -euo pipefail
-WS="${WORKSPACE_CONFIG:-$(cd "$(dirname "$0")/../.." && pwd)/config}"
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+marker="$root/.workspace.json"
+jget() { sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$marker" 2>/dev/null | head -n 1; }
 SLUG="{{ slug }}"
-ENV_DIR="$WS/env/projects/$SLUG"
+env_key=$(jget env)
+store_rel=$(jget store)
+store_root=${WORKSPACE_CONFIG:-$root/${store_rel:-config}}
+case "${env_key:-env}" in
+  */*) echo "bootstrap: marker env '$env_key' is a schema-1 path; migrate to schema 2 entity layout" >&2; exit 1 ;;
+esac
+ENV_DIR="$store_root/projects/$SLUG/${env_key:-env}"
 mkdir -p "$ENV_DIR"
 [ -f "$ENV_DIR/.env.local" ] || touch "$ENV_DIR/.env.local"
 {% if has_web %}
