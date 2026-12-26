@@ -3,7 +3,7 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 marker="$root/.workspace.json"
-jget() { sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$marker" 2>/dev/null; }
+jget() { sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$marker" 2>/dev/null | head -n 1; }
 SLUG="{{ slug }}"
 env_key=$(jget env)
 store_rel=$(jget store)

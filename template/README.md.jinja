@@ -13,7 +13,7 @@
 - Declared in `project.json`; `.env.local` holds `keychain://` refs only, never values.
 - Launch with secrets resolved in memory: `make run CMD='<command>'`.
 - `make check` fails when a declared secret cannot resolve.
-{% if has_worker %}- Wrangler local dev needs literal `.dev.vars`: `scripts/lab env-render {{ slug }} --write` (gitignored, regenerable).
+{% if has_worker %}- Wrangler local dev needs literal `.dev.vars`: `../scripts/lab env-render {{ slug }} --write` (gitignored, regenerable).
 {% endif %}
 {% endif %}
 {% if has_python %}- Python dependencies: run `make install` and commit `uv.lock`; CI requires the locked environment.
