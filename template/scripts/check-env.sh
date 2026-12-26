@@ -24,7 +24,8 @@ file_val() {
   val=""; src_file=""
   for f in "${env_files[@]}"; do
     [ -f "$f" ] || continue
-    line=$(grep -E "^$1=" "$f" 2>/dev/null | tail -1) || continue
+    line=$(grep -E "^$1=" "$f" 2>/dev/null | tail -1)
+    [ -n "$line" ] || continue
     src_file=${f##*/}
     val=${line#*=}
     val=${val#\"}
