@@ -1,7 +1,7 @@
 .PHONY: check install test validate run
 
 # Values resolve from refs at launch; never written to a file.
-ENVRUN ?= $(shell [ -x ../vault/bin/envrun ] && echo ../vault/bin/envrun || echo envrun)
+ENVRUN ?= vault envrun
 ENV_FILE = {% if has_web %}web/.env.local{% else %}.env.local{% endif %}
 
 {% if has_python %}install:
